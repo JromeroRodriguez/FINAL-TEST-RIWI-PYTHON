@@ -1,7 +1,7 @@
 from Fun_validations import validate_number,validate_text
 students = []
 def register_student():
-    
+    """Captures and validates student data (ID, Name, Age, Course, Status) and adds a new record to the list."""
         student_id = validate_number("Enter the student ID: ")
         name = validate_text("Enter the student name: ")
         age = validate_number("Enter student age: ")
@@ -25,6 +25,7 @@ def register_student():
     
     
 def list_student():
+    """Iterates through the global students list and displays all registered information in a formatted way."""
         print("LIST OF ENROLLED STUDENTS. ")
     
         if len(students)== 0:
@@ -40,7 +41,7 @@ def list_student():
                 """)
             
 def search_student():
-    
+    """Prompts for a student ID and performs a search within the records to display the matching student's data."""
     search_id= validate_number("Enter ID student: ")
       
     found = False
@@ -54,6 +55,7 @@ def search_student():
             print("student not found.")
             
 def update_student():
+    """Locates a student by ID and allows the user to overwrite their Name, Age, Course, and Status with new validated data."""
     search_id = validate_number("Enter ID student: ")
     
     for student in students:
@@ -79,6 +81,7 @@ def update_student():
             return
         
 def delete_student():
+     """Searches for a student by ID and removes their record from the global list after a successful match."""
     search_id=validate_number(" enter Id to delete: ")
     
     for student in students:
@@ -87,6 +90,8 @@ def delete_student():
             print("student delete: ")
             return
 def show_menu():
+    """Displays the main interface with all available administrative options for the Student Management System."""
+    print("""
         print("""
     STUDENT MANAGEMENT SYSTEM RIWI.
     
